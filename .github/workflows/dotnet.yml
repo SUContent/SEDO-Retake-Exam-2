@@ -5,7 +5,7 @@ name: .NET
 
 on:
   push:
-    branches: [ "develop", "staging" ]
+    branches: [ "main", "develop", "staging" ]
     
 jobs:
   build_unit_tests:
