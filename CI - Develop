@@ -1,0 +1,25 @@
+name: CI - Develop (Unit Tests)
+
+on:
+  push:
+    branches: [ "develop" ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 6.0.x
+
+      - name: Restore dependencies
+        run: dotnet restore Homies.sln
+
+      - name: Build
+        run: dotnet build Homies.sln --no-restore --configuration Release
+
+      - name: Run Unit Tests
+        run: dotnet test Homies.Tests/Homies.Tests.csproj --no-build --configuration Release
